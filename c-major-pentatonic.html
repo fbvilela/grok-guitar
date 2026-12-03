@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C Major Pentatonic · Five Boxes & CAGED Shapes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-base: #ffffff;
+      --bg-subtle: #f8f9fa;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #98989d;
+      --text-on-color: #ffffff;
+      --border-default: #e5e5e7;
+      --border-strong: #d1d1d6;
+      --accent-primary: #0066cc;
+      --accent-secondary: #34c759;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-base: #1d1d1f;
+        --bg-subtle: #2c2c2e;
+        --text-primary: #f5f5f7;
+        --text-secondary: #a1a1a6;
+        --text-tertiary: #6e6e73;
+        --text-on-color: #ffffff;
+        --border-default: #38383a;
+        --border-strong: #48484a;
+        --accent-primary: #0a84ff;
+        --accent-secondary: #30d158;
+        --shadow: rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 1rem;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: background-color 0.2s;
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: var(--border-default);
+    }
+
+    header {
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .summary {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .section {
+      margin-bottom: 3rem;
+    }
+
+    .section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .section h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+
+    .segmented button {
+      padding: 0.5rem 1rem;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background-color 0.2s;
+      border-right: 1px solid var(--border-default);
+    }
+
+    .segmented button:last-child {
+      border-right: none;
+    }
+
+    .segmented button.active {
+      background: var(--accent-primary);
+      color: white;
+    }
+
+    .segmented button:hover:not(.active) {
+      background: var(--border-default);
+    }
+
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle input {
+      width: 44px;
+      height: 24px;
+      appearance: none;
+      background: var(--border-strong);
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .toggle input:checked {
+      background: var(--accent-secondary);
+    }
+
+    .toggle input::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 10px;
+      background: white;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s;
+    }
+
+    .toggle input:checked::before {
+      transform: translateX(20px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 2rem;
+    }
+
+    .box-card {
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      padding: 1.5rem;
+      background: var(--bg-subtle);
+    }
+
+    .box-card svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .box-desc {
+      margin-top: 1rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    table th,
+    table td {
+      padding: 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border-default);
+    }
+
+    table th {
+      background: var(--bg-subtle);
+      font-weight: 600;
+    }
+
+    .callout {
+      border-left: 4px solid var(--accent-primary);
+      background: var(--bg-subtle);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border-radius: 4px;
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    ul {
+      margin-left: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .segmented {
+        width: 100%;
+      }
+
+      .segmented button {
+        flex: 1;
+        font-size: 0.8rem;
+        padding: 0.5rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="index.html" class="btn">← Back to Home</a>
+      <a href="pdfs/C-Major-Pentatonic-CAGED-Practice-Sheet.pdf" class="btn" download>Download PDF</a>
+    </div>
+
+    <header>
+      <h1>C Major Pentatonic · Five Boxes & CAGED Shapes</h1>
+      <p class="summary">The five A minor pentatonic boxes, re-read from C major (its relative major): C is the 1, and each box lines up with one CAGED chord shape (G, E, D, C, A). Numbers are Nashville degrees 1 2 3 5 6, so 6 is A, the minor root.</p>
+    </header>
+
+    <div class="section">
+      <h2>View</h2>
+      <div class="controls">
+        <div class="segmented" id="mode-selector">
+          <button data-value="nash" class="active">Nashville (1 2 3 5 6)</button>
+          <button data-value="name">Note names (C D E G A)</button>
+          <button data-value="both">Both</button>
+        </div>
+        <div class="segmented" id="octave-selector">
+          <button data-value="asc" class="active">Boxes ascending (Box 1 at fret 5)</button>
+          <button data-value="low">Low octave for Box 4 and 5</button>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="show-minor">
+          <span>Highlight A minor root (6)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>The five boxes, in order up the neck</h2>
+      <div class="grid" id="boxes-grid"></div>
+      <div class="box-card">
+        <h3>How to read these</h3>
+        <ul>
+          <li>Top line is the high e string, bottom line the low E; frets run left to right, as in Troy Downward's diagrams.</li>
+          <li>Filled circle: the C root (1). Outlined circle: 2, 3, 5 or 6.</li>
+          <li>Small grey dots: other C pentatonic notes nearby, so you can see where the next box takes over.</li>
+          <li>Every box holds two or three C roots, and the table below lists exactly where. Anchor on those.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Full neck, frets 0 to 17</h2>
+      <div class="segmented" id="spotlight-selector">
+        <button data-value="all" class="active">All boxes</button>
+      </div>
+      <div id="full-neck" style="margin-top: 1rem;"></div>
+      <p style="margin-top: 1rem; color: var(--text-secondary);">
+        Pick a box to light it up. Neighbouring boxes share their edge frets: Box 1 ends where Box 2 begins, and so on, until Box 5 wraps back into Box 1 an octave up.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Quick reference</h2>
+      <table id="reference-table">
+        <thead>
+          <tr>
+            <th>Box</th>
+            <th>CAGED</th>
+            <th>Frets</th>
+            <th>C roots (1)</th>
+            <th>A roots (6)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Same notes, new home</strong>
+      <p>Playing Box 1 over an A minor chord sounds minor. Play the same Box 1 over a C chord and you are in C major pentatonic, with the G shape around your C roots.</p>
+    </div>
+  </div>
+
+  <script>
+    const OPEN = [4, 11, 7, 2, 9, 4];
+    const STRING_LABELS = ['e', 'B', 'G', 'D', 'A', 'E'];
+    const STRING_NAMES = ['1st (e)', '2nd (B)', '3rd (G)', '4th (D)', '5th (A)', '6th (E)'];
+    const NOTE_NAME = { 1: 'C', 2: 'D', 3: 'E', 5: 'G', 6: 'A' };
+    const MAX_FRET = 17;
+
+    const BOXES = [
+      { id: 1, shape: 'G', asc: 0, low: 0, frets: [[5, 8], [5, 8], [5, 7], [5, 7], [5, 7], [5, 8]] },
+      { id: 2, shape: 'E', asc: 0, low: 0, frets: [[8, 10], [8, 10], [7, 9], [7, 10], [7, 10], [8, 10]] },
+      { id: 3, shape: 'D', asc: 0, low: 0, frets: [[10, 12], [10, 13], [9, 12], [10, 12], [10, 12], [10, 12]] },
+      { id: 4, shape: 'C', asc: 0, low: -12, frets: [[12, 15], [13, 15], [12, 14], [12, 14], [12, 15], [12, 15]] },
+      { id: 5, shape: 'A', asc: 12, low: 0, frets: [[3, 5], [3, 5], [2, 5], [2, 5], [3, 5], [3, 5]] }
+    ];
+
+    const SHAPE_CHORD = {
+      G: 'C chord in the G shape',
+      E: 'C chord in the E shape (barre)',
+      D: 'C chord in the D shape',
+      C: 'C chord in the C shape',
+      A: 'C chord in the A shape'
+    };
+
+    let state = {
+      mode: 'nash',
+      octave: 'asc',
+      showMinor: false,
+      spotlight: 'all'
+    };
+
+    function degreeOf(pc) {
+      if (pc === 0) return 1;
+      if (pc === 2) return 2;
+      if (pc === 4) return 3;
+      if (pc === 7) return 5;
+      if (pc === 9) return 6;
+      return 0;
+    }
+
+    function degreeAt(s, f) {
+      return degreeOf((OPEN[s] + f) % 12);
+    }
+
+    function boxNotes(box, shift, noteState) {
+      const out = [];
+      box.frets.forEach((pair, s) => {
+        pair.forEach(f => {
+          const ff = f + shift;
+          out.push({ s, f: ff, d: degreeAt(s, ff), state: noteState });
+        });
+      });
+      return out;
+    }
+
+    function shiftFor(box, octave) {
+      return octave === 'asc' ? box.asc : box.low;
+    }
+
+    function span(box, shift) {
+      let lo = 99, hi = -1;
+      box.frets.forEach(pair => {
+        pair.forEach(f => {
+          lo = Math.min(lo, f + shift);
+          hi = Math.max(hi, f + shift);
+        });
+      });
+      return [lo, hi];
+    }
+
+    function rootsText(box, shift, deg) {
+      const parts = [];
+      boxNotes(box, shift, 'on').forEach(n => {
+        if (n.d === deg) parts.push(STRING_NAMES[n.s].split(' ')[0] + ' str f' + n.f);
+      });
+      return parts.reverse().join(' · ');
+    }
+
+    function rootsTextBoth(box, deg) {
+      const a = shiftFor(box, 'asc');
+      const l = shiftFor(box, 'low');
+      if (a === l) return rootsText(box, a, deg);
+      return rootsText(box, a, deg) + ' (octave: ' + rootsText(box, l, deg) + ')';
+    }
+
+    function spanText(box) {
+      const [a1, a2] = span(box, box.asc);
+      const [l1, l2] = span(box, box.low);
+      if (box.asc === box.low) return a1 + '–' + a2;
+      return a1 + '–' + a2 + ' (or ' + l1 + '–' + l2 + ')';
+    }
+
+    function ghostNotes(start, end) {
+      const out = [];
+      for (let s = 0; s < 6; s++) {
+        for (let f = Math.max(0, start); f <= end; f++) {
+          const d = degreeAt(s, f);
+          if (d > 0) out.push({ s, f, d, state: 'ghost' });
+        }
+      }
+      return out;
+    }
+
+    function getThemeColors() {
+      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      return {
+        bgSubtle: isDark ? '#2c2c2e' : '#f8f9fa',
+        textPrimary: isDark ? '#f5f5f7' : '#1d1d1f',
+        textSecondary: isDark ? '#a1a1a6' : '#6e6e73',
+        textTertiary: isDark ? '#6e6e73' : '#98989d',
+        textOnColor: '#ffffff',
+        borderDefault: isDark ? '#38383a' : '#e5e5e7',
+        borderStrong: isDark ? '#48484a' : '#d1d1d6',
+        rootColor: isDark ? '#0a84ff' : '#0066cc',
+        minorColor: isDark ? '#30d158' : '#34c759',
+        bgBase: isDark ? '#1d1d1f' : '#ffffff'
+      };
+    }
+
+    function createBoard(start, end, notes, vbW, r) {
+      const theme = getThemeColors();
+      const n = end - start + 1;
+      const padL = 40;
+      const padR = 14;
+      const padT = r * 1.6;
+      const gap = r * 2.3;
+      const cw = (vbW - padL - padR) / n;
+      const boardTop = padT - gap / 2;
+      const boardBot = padT + gap * 5 + gap / 2;
+      const height = boardBot + 26;
+
+      const cx = f => padL + (f - start + 0.5) * cw;
+      const cy = s => padT + s * gap;
+
+      const singles = [3, 5, 7, 9, 15, 17];
+      const fretNums = [];
+      for (let f = start; f <= end; f++) fretNums.push(f);
+      const nutK = 1 - start;
+      const fs = r * 0.85;
+
+      let svg = `<svg width="100%" viewBox="0 0 ${vbW} ${height}" role="img" aria-label="Fretboard diagram">`;
+      svg += `<rect x="${padL}" y="${boardTop}" width="${vbW - padL - padR}" height="${boardBot - boardTop}" fill="${theme.bgSubtle}" stroke="${theme.borderDefault}"/>`;
+
+      fretNums.forEach(f => {
+        const k = f - start;
+        const isNut = k === nutK;
+        svg += `<line x1="${padL + k * cw}" x2="${padL + k * cw}" y1="${boardTop}" y2="${boardBot}" stroke="${isNut ? theme.textSecondary : theme.borderStrong}" stroke-width="${isNut ? 5 : 1.2}"/>`;
+      });
+
+      fretNums.forEach(f => {
+        if (singles.includes(f)) {
+          svg += `<circle cx="${cx(f)}" cy="${padT + gap * 2.5}" r="${gap * 0.2}" fill="${theme.borderDefault}"/>`;
+        } else if (f === 12) {
+          svg += `<circle cx="${cx(12)}" cy="${padT + gap * 1.5}" r="${gap * 0.2}" fill="${theme.borderDefault}"/>`;
+          svg += `<circle cx="${cx(12)}" cy="${padT + gap * 3.5}" r="${gap * 0.2}" fill="${theme.borderDefault}"/>`;
+        }
+      });
+
+      STRING_LABELS.forEach((lab, s) => {
+        svg += `<line x1="${padL}" x2="${vbW - padR}" y1="${cy(s)}" y2="${cy(s)}" stroke="${theme.textTertiary}" stroke-width="${1 + s * 0.35}"/>`;
+        svg += `<text x="${padL - 16}" y="${cy(s) + 4}" text-anchor="middle" font-size="${fs}" fill="${theme.textSecondary}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">${lab}</text>`;
+      });
+
+      fretNums.forEach(f => {
+        svg += `<text x="${cx(f)}" y="${boardBot + 18}" text-anchor="middle" font-size="${fs * 0.95}" fill="${theme.textTertiary}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">${f}</text>`;
+      });
+
+      notes.forEach(nd => {
+        const x = cx(nd.f);
+        const y = cy(nd.s);
+        const isRoot = nd.d === 1;
+
+        if (nd.state === 'ghost') {
+          svg += `<circle cx="${x}" cy="${y}" r="${r * 0.28}" fill="${theme.borderStrong}"/>`;
+          return;
+        }
+
+        const dim = nd.state === 'dim';
+        const isMinorRoot = state.showMinor && nd.d === 6;
+        const label = state.mode === 'name' ? NOTE_NAME[nd.d] : nd.d;
+
+        if (isMinorRoot) {
+          svg += `<circle cx="${x}" cy="${y}" r="${r + 4}" fill="none" stroke="${theme.minorColor}" stroke-width="2.5"/>`;
+        }
+
+        svg += `<circle cx="${x}" cy="${y}" r="${r}" fill="${isRoot ? theme.rootColor : theme.bgBase}" stroke="${isRoot ? theme.rootColor : theme.textSecondary}" stroke-width="${isRoot ? 1 : 1.8}" opacity="${dim ? 0.28 : 1}"/>`;
+
+        if (state.mode === 'both') {
+          svg += `<text text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" fill="${isRoot ? theme.textOnColor : theme.textPrimary}" opacity="${dim ? 0.28 : 1}">`;
+          svg += `<tspan x="${x}" y="${y - 1}" font-size="${r * 0.8}" font-weight="700">${nd.d}</tspan>`;
+          svg += `<tspan x="${x}" y="${y + r * 0.62}" font-size="${r * 0.56}">${NOTE_NAME[nd.d]}</tspan>`;
+          svg += `</text>`;
+        } else {
+          svg += `<text x="${x}" y="${y + r * 0.32}" text-anchor="middle" font-size="${state.mode === 'name' ? r * 0.85 : r}" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" fill="${isRoot ? theme.textOnColor : theme.textPrimary}" opacity="${dim ? 0.28 : 1}">${label}</text>`;
+        }
+      });
+
+      svg += '</svg>';
+      return svg;
+    }
+
+    function renderBoxes() {
+      const grid = document.getElementById('boxes-grid');
+      grid.innerHTML = '';
+
+      BOXES.forEach(box => {
+        const shift = shiftFor(box, state.octave);
+        const [lo, hi] = span(box, shift);
+        const start = Math.max(0, lo - 1);
+        const end = Math.min(MAX_FRET + 2, hi + 1);
+        const mainNotes = boxNotes(box, shift, 'on');
+        const keys = {};
+        mainNotes.forEach(nd => keys[nd.s + '-' + nd.f] = true);
+        const ghosts = ghostNotes(start, end).filter(g => !keys[g.s + '-' + g.f]);
+        const notes = ghosts.concat(mainNotes);
+
+        const card = document.createElement('div');
+        card.className = 'box-card';
+        card.innerHTML = `
+          <h3>Box ${box.id} · ${box.shape} shape · frets ${lo}–${hi}</h3>
+          ${createBoard(start, end, notes, 600, 14)}
+          <p class="box-desc">${SHAPE_CHORD[box.shape]}. C roots (1): ${rootsText(box, shift, 1)}.</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderFullNeck() {
+      const active = {};
+      if (state.spotlight !== 'all') {
+        const box = BOXES[parseInt(state.spotlight) - 1];
+        [-12, 0, 12].forEach(sh => {
+          const [lo, hi] = span(box, sh);
+          if (lo >= 0 && hi <= MAX_FRET) {
+            boxNotes(box, sh, 'on').forEach(nd => {
+              active[nd.s + '-' + nd.f] = true;
+            });
+          }
+        });
+      }
+
+      const notes = [];
+      for (let s = 0; s < 6; s++) {
+        for (let f = 0; f <= MAX_FRET; f++) {
+          const d = degreeAt(s, f);
+          if (d > 0) {
+            const on = state.spotlight === 'all' || active[s + '-' + f] === true;
+            notes.push({ s, f, d, state: on ? 'on' : 'dim' });
+          }
+        }
+      }
+
+      document.getElementById('full-neck').innerHTML = createBoard(0, MAX_FRET, notes, 1280, 15);
+    }
+
+    function renderTable() {
+      const tbody = document.querySelector('#reference-table tbody');
+      tbody.innerHTML = '';
+
+      BOXES.forEach(box => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>Box ${box.id}</td>
+          <td>${box.shape} shape</td>
+          <td>${spanText(box)}</td>
+          <td>${rootsTextBoth(box, 1)}</td>
+          <td>${rootsTextBoth(box, 6)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function render() {
+      renderBoxes();
+      renderFullNeck();
+      renderTable();
+    }
+
+    document.getElementById('mode-selector').addEventListener('click', e => {
+      if (e.target.tagName === 'BUTTON') {
+        document.querySelectorAll('#mode-selector button').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        state.mode = e.target.dataset.value;
+        render();
+      }
+    });
+
+    document.getElementById('octave-selector').addEventListener('click', e => {
+      if (e.target.tagName === 'BUTTON') {
+        document.querySelectorAll('#octave-selector button').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        state.octave = e.target.dataset.value;
+        render();
+      }
+    });
+
+    document.getElementById('show-minor').addEventListener('change', e => {
+      state.showMinor = e.target.checked;
+      render();
+    });
+
+    const spotlightSelector = document.getElementById('spotlight-selector');
+    BOXES.forEach(box => {
+      const btn = document.createElement('button');
+      btn.textContent = `Box ${box.id} · ${box.shape}`;
+      btn.dataset.value = box.id;
+      spotlightSelector.appendChild(btn);
+    });
+
+    spotlightSelector.addEventListener('click', e => {
+      if (e.target.tagName === 'BUTTON') {
+        document.querySelectorAll('#spotlight-selector button').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        state.spotlight = e.target.dataset.value;
+        renderFullNeck();
+      }
+    });
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+
+    render();
+  </script>
+</body>
+</html>
