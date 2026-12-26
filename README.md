@@ -28,6 +28,12 @@ Complete guide to two-note 6ths and triads in A major. Companion to *Guitarra no
 
 [**Open Interactive Page**](worship-shapes-a.html) · [**Download PDF**](pdfs/Worship-Two-Note-Shapes-Key-of-A.pdf)
 
+### 3. GP-200 Blues Patches
+
+Three blues patches for the Valeton GP-200: full settings, links to the TONE3000 captures, build steps, and settings data an AI agent can read.
+
+[**Open Patch Guide**](gp200-blues-patches.html)
+
 ## Setup
 
 This is a static site — no build step required. All pages use relative paths and work identically at:

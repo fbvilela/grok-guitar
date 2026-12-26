@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GP-200 Blues Patches</title>
+<meta name="description" content="Full settings, capture links and build steps for three blues patches on the Valeton GP-200.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f5f5f3;--ink:#1d1d1f;--dim:#5f5f64;--line:#deded9;--link:#0058b0;--gold:#d9a227;--onink:#241a00}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1d1f;--soft:#2a2a2c;--ink:#f5f5f7;--dim:#b0b0b6;--line:#434347;--link:#6cb4ff;--gold:#e0ae3c}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+main{max-width:1060px;margin:auto;padding:20px 16px 64px}
+a{color:var(--link)} p{max-width:70ch;margin:0 0 12px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:28px 0 12px}
+h2{font-size:28px;line-height:1.2;margin:0 0 8px} h3{font-size:19px;margin:0 0 8px;overflow-wrap:anywhere}
+section{margin-top:52px} li{margin-bottom:8px;max-width:72ch}
+.lead{font-size:19px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px}
+.ai{background:var(--gold);color:var(--onink);border-radius:12px;padding:22px;margin-top:28px}
+.ai pre{background:#fff8e4;color:#241a00;white-space:pre-wrap;border:0}
+button{font:600 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:#241a00;color:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+code{font:.92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.patch{border-top:4px solid var(--gold);padding-top:20px}
+.head{display:flex;justify-content:space-between;gap:20px;align-items:start}
+.vol{flex:none;text-align:right;color:var(--dim);line-height:1.2} .vol b{display:block;font-size:40px;line-height:1;color:var(--ink)}
+.chain{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.chain li{margin:0;padding:10px;border-radius:8px;border:1px dashed var(--line);color:var(--dim);line-height:1.3}
+.chain b,.chain span{display:block} .chain span{font-size:14px;overflow-wrap:anywhere}
+.chain .on{background:var(--gold);border:1px solid var(--gold);color:var(--onink)}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)} thead th{color:var(--dim);font-size:14px} small{color:var(--dim);font-size:14px}
+.st{font-weight:700} .st.off{color:var(--dim);font-weight:400}
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+article{background:var(--soft);border-radius:12px;padding:20px} dl{margin:0} dt{color:var(--dim);font-size:14px;margin-top:8px} dd{margin:0}
+.warn{border:2px solid var(--gold);border-radius:12px;padding:16px 18px;margin:16px 0} .warn p:last-child{margin:0}
+@media(max-width:600px){.patch thead{display:none}.patch tr{display:grid;grid-template-columns:56px 1fr auto;border-bottom:1px solid var(--line);padding:8px 0}.patch tbody th,.patch td{border:0;padding:3px 8px 3px 0}.patch td:last-child{grid-column:2/-1}.vol b{font-size:32px}}
+</style>
+</head>
+<body><main>
+<a href="index.html">← Back to Home</a>
+<h1>Three blues patches for the Valeton GP-200</h1>
+<p class="lead">Every setting, both amp captures and the steps to build them on your own pedal. They were built to get close to tones I like on a BOSS WAZA-AIR, and the numbers were read back from my GP-200 on 26 December 2026.</p>
+<nav aria-label="On this page"><a href="#wz-blues-best">Blues Best</a><a href="#wz-bb-king">BB King</a><a href="#wz-paf-blues">PAF Blues</a><a href="#need">What you need</a><a href="#captures">Captures</a><a href="#build">Build steps</a><a href="#data">Settings data</a></nav>
+<div class="ai"><h2>Using an AI agent?</h2><p>Give it this message. The whole page is plain text, so it can read everything.</p><pre id="prompt">Help me build the three guitar patches on this page for my Valeton GP-200: https://fbvilela.github.io/grok-guitar/gp200-blues-patches.html
+Read the whole page first, including the settings data at the bottom. Then ask which firmware and editor I use, and whether my pedal is backed up. Do not install firmware, and do not overwrite any preset or NAM slot, until I say yes. If you cannot control the pedal, walk me through it one block at a time.</pre><button type="button" id="copy" data-for="prompt">Copy message</button></div>
+<section class="patch" id="wz-blues-best">
+<div class="head"><div><h2>WZ Blues Best</h2><p>Warm, full blues crunch. A Klon-style drive pushes a Bluesbreaker capture, with some low end added.</p></div><p class="vol"><b>90</b> patch volume</p></div>
+<p>Capture: <a href="#bluesbreaker">BNO JT45DR I Crunch BAL CAB3</a></p>
+<ol class="chain" aria-label="Signal chain, in order"><li class="on"><b>NR</b><span>Gate 1</span></li><li class="off"><b>PRE</b><span>COMP4</span></li><li class="off"><b>WAH</b><span>not used</span></li><li class="on"><b>DST</b><span>Penesas</span></li><li class="on"><b>AMP</b><span>BNO JT45 Crunch (NAM)</span></li><li class="off"><b>CAB</b><span>not used</span></li><li class="on"><b>EQ</b><span>Hyper EQ</span></li><li class="off"><b>MOD</b><span>C-Chorus</span></li><li class="off"><b>DLY</b><span>Analog</span></li><li class="on"><b>RVB</b><span>Tube Spring</span></li><li class="off"><b>VOL</b><span>not used</span></li></ol>
+<div class="scroll"><table><thead><tr><th>Block</th><th>Effect</th><th>On load</th><th>Settings</th></tr></thead><tbody><tr><th scope="row">NR</th><td><b>Gate 1</b><br><small>noise gate</small></td><td><span class="st on">ON</span></td><td>Threshold 20</td></tr><tr><th scope="row">PRE</th><td><b>COMP4</b><br><small>compressor</small></td><td><span class="st off">OFF</span></td><td>Sustain 25, Attack 60, Volume 50, Clipping 0</td></tr><tr><th scope="row">DST</th><td><b>Penesas</b><br><small>Klon-style drive</small></td><td><span class="st on">ON</span></td><td>Gain 15, Tone 55, Volume 80</td></tr><tr><th scope="row">AMP</th><td><b>BNO JT45 Crunch (NAM)</b></td><td><span class="st on">ON</span></td><td>Input 50, Output 50</td></tr><tr><th scope="row">EQ</th><td><b>Hyper EQ</b><br><small>10-band EQ</small></td><td><span class="st on">ON</span></td><td>63Hz +1 dB, 125Hz +3 dB, 250Hz +1 dB, Volume 50; every other band 0</td></tr><tr><th scope="row">MOD</th><td><b>C-Chorus</b><br><small>chorus</small></td><td><span class="st off">OFF</span></td><td>Mode first option (0)</td></tr><tr><th scope="row">DLY</th><td><b>Analog</b><br><small>analog delay</small></td><td><span class="st off">OFF</span></td><td>Mix 5, Time 360 ms, Feedback 10, Sync off, Trail on</td></tr><tr><th scope="row">RVB</th><td><b>Tube Spring</b><br><small>spring reverb</small></td><td><span class="st on">ON</span></td><td>Mix 18, Pre Delay 0 ms, Decay 28, Low Damp 60, Hi Damp 48, Mod 10, Trail on</td></tr></tbody></table></div>
+</section><section class="patch" id="wz-bb-king">
+<div class="head"><div><h2>WZ BB King</h2><p>Clean and round, just breaking up. A light compressor, more mids and a soft top end. The drive is there but starts off.</p></div><p class="vol"><b>80</b> patch volume</p></div>
+<p>Capture: <a href="#jtm20">JTM20_08_FULL_HT_Breakup</a></p>
+<ol class="chain" aria-label="Signal chain, in order"><li class="off"><b>NR</b><span>Gate 1</span></li><li class="on"><b>PRE</b><span>COMP4</span></li><li class="off"><b>WAH</b><span>not used</span></li><li class="off"><b>DST</b><span>Green OD</span></li><li class="on"><b>AMP</b><span>JTM20 Breakup (NAM)</span></li><li class="off"><b>CAB</b><span>not used</span></li><li class="on"><b>EQ</b><span>Hyper EQ</span></li><li class="off"><b>MOD</b><span>C-Chorus</span></li><li class="off"><b>DLY</b><span>Analog</span></li><li class="on"><b>RVB</b><span>Tube Spring</span></li><li class="off"><b>VOL</b><span>not used</span></li></ol>
+<div class="scroll"><table><thead><tr><th>Block</th><th>Effect</th><th>On load</th><th>Settings</th></tr></thead><tbody><tr><th scope="row">NR</th><td><b>Gate 1</b><br><small>noise gate</small></td><td><span class="st off">OFF</span></td><td>Threshold 13</td></tr><tr><th scope="row">PRE</th><td><b>COMP4</b><br><small>compressor</small></td><td><span class="st on">ON</span></td><td>Sustain 25, Attack 60, Volume 50, Clipping 0</td></tr><tr><th scope="row">DST</th><td><b>Green OD</b><br><small>Tube Screamer-style drive</small></td><td><span class="st off">OFF</span></td><td>Gain 10, Tone 50, Volume 60</td></tr><tr><th scope="row">AMP</th><td><b>JTM20 Breakup (NAM)</b></td><td><span class="st on">ON</span></td><td>Input 50, Output 50</td></tr><tr><th scope="row">EQ</th><td><b>Hyper EQ</b><br><small>10-band EQ</small></td><td><span class="st on">ON</span></td><td>1kHz +3 dB, 8kHz -3 dB, 16kHz -8 dB, Volume 50; every other band 0</td></tr><tr><th scope="row">MOD</th><td><b>C-Chorus</b><br><small>chorus</small></td><td><span class="st off">OFF</span></td><td>Mode first option (0)</td></tr><tr><th scope="row">DLY</th><td><b>Analog</b><br><small>analog delay</small></td><td><span class="st off">OFF</span></td><td>Mix 5, Time 360 ms, Feedback 10, Sync off, Trail on</td></tr><tr><th scope="row">RVB</th><td><b>Tube Spring</b><br><small>spring reverb</small></td><td><span class="st on">ON</span></td><td>Mix 14, Pre Delay 0 ms, Decay 28, Low Damp 60, Hi Damp 48, Mod 10, Trail on</td></tr></tbody></table></div>
+</section><section class="patch" id="wz-paf-blues">
+<div class="head"><div><h2>WZ PAF Blues</h2><p>A Tube Screamer into the same Bluesbreaker, with tighter lows, forward mids and a short, quiet delay.</p></div><p class="vol"><b>90</b> patch volume</p></div>
+<p>Capture: <a href="#bluesbreaker">BNO JT45DR I Crunch BAL CAB3</a></p>
+<ol class="chain" aria-label="Signal chain, in order"><li class="on"><b>NR</b><span>Gate 1</span></li><li class="off"><b>PRE</b><span>COMP4</span></li><li class="off"><b>WAH</b><span>not used</span></li><li class="on"><b>DST</b><span>Green OD</span></li><li class="on"><b>AMP</b><span>BNO JT45 Crunch (NAM)</span></li><li class="off"><b>CAB</b><span>not used</span></li><li class="on"><b>EQ</b><span>Hyper EQ</span></li><li class="off"><b>MOD</b><span>C-Chorus</span></li><li class="on"><b>DLY</b><span>Analog</span></li><li class="on"><b>RVB</b><span>Tube Spring</span></li><li class="off"><b>VOL</b><span>not used</span></li></ol>
+<div class="scroll"><table><thead><tr><th>Block</th><th>Effect</th><th>On load</th><th>Settings</th></tr></thead><tbody><tr><th scope="row">NR</th><td><b>Gate 1</b><br><small>noise gate</small></td><td><span class="st on">ON</span></td><td>Threshold 18</td></tr><tr><th scope="row">PRE</th><td><b>COMP4</b><br><small>compressor</small></td><td><span class="st off">OFF</span></td><td>Sustain 25, Attack 60, Volume 50, Clipping 0</td></tr><tr><th scope="row">DST</th><td><b>Green OD</b><br><small>Tube Screamer-style drive</small></td><td><span class="st on">ON</span></td><td>Gain 10, Tone 50, Volume 60</td></tr><tr><th scope="row">AMP</th><td><b>BNO JT45 Crunch (NAM)</b></td><td><span class="st on">ON</span></td><td>Input 50, Output 50</td></tr><tr><th scope="row">EQ</th><td><b>Hyper EQ</b><br><small>10-band EQ</small></td><td><span class="st on">ON</span></td><td>31Hz -4 dB, 250Hz -1 dB, 500Hz -2 dB, 1kHz +2 dB, 2kHz +2 dB, 8kHz -2 dB, 16kHz -6 dB, Volume 50; every other band 0</td></tr><tr><th scope="row">MOD</th><td><b>C-Chorus</b><br><small>chorus</small></td><td><span class="st off">OFF</span></td><td>Mode first option (0)</td></tr><tr><th scope="row">DLY</th><td><b>Analog</b><br><small>analog delay</small></td><td><span class="st on">ON</span></td><td>Mix 5, Time 360 ms, Feedback 10, Sync off, Trail on</td></tr><tr><th scope="row">RVB</th><td><b>Tube Spring</b><br><small>spring reverb</small></td><td><span class="st on">ON</span></td><td>Mix 12, Pre Delay 0 ms, Decay 28, Low Damp 60, Hi Damp 48, Mod 10, Trail on</td></tr></tbody></table></div>
+</section>
+<section id="need"><h2>What you need</h2>
+<ul><li><b>A Valeton GP-200.</b> The custom firmware below does not support the GP-200LT or GP-200JR.</li>
+<li><b>Firmware that loads NAM captures.</b> I use <a href="https://github.com/Goaltoday/GP-200-FIRMWARE-MODS">Goaltoday Custom firmware</a>, version 0.8.2. A newer version, 0.8.4, is out; I have not tried it.</li>
+<li><b>An editor that can load NAM files.</b> Goaltoday's <a href="https://github.com/Goaltoday/GP200_Custom_Editor">GP200 Custom Editor</a> runs on Windows. <a href="https://github.com/copperchain-labs/Live-Studio">Live Studio</a> is experimental and lists Windows, Linux and Android. I ran it from source on a Mac.</li>
+<li><b>A TONE3000 account</b> if the site asks for one to download.</li></ul>
+<div class="warn"><p><b>Back up first.</b> The firmware is unofficial, in beta and used at your own risk. Save all your presets before installing it, and read its own install and return-to-stock instructions.</p></div>
+<p><b>Staying on stock firmware?</b> It can't load these NAM files directly. You would have to convert them to Valeton's SnapTone format, or pick a similar built-in Marshall-style amp. I have not tested either, so expect a different sound and adjust by ear.</p></section>
+<section id="captures"><h2>The two amp captures</h2><p>Download them from their makers on TONE3000. I can't share the files here. Both already include the speaker cabinet, which is why the CAB block is off in every patch.</p><div class="caps"><article id="bluesbreaker"><h3>BNO JT45DR I Crunch BAL CAB3</h3><dl><dt>Tone page</dt><dd><a href="https://www.tone3000.com/tones/1966-marshall-1962-bluesbreaker-jtm45-with-g12-alnico-crunch-a2-77706">1966 Marshall 1962 Bluesbreaker (JTM45) with G12 Alnico - CRUNCH - A2</a></dd><dt>Made by</dt><dd>amalgamaudio</dd><dt>Choose this model</dt><dd><code>BNO JT45DR I Crunch BAL CAB3</code>, NAM A2</dd><dt>Used in</dt><dd>WZ Blues Best and WZ PAF Blues</dd><dt>Level change</dt><dd>-10.7 dB</dd><dt>SHA-256 of my download</dt><dd><code>36a7c8fa4a1989977bd733ad45b8224bb2dba5b413778c25f594cfd4d1d931e1</code></dd></dl></article><article id="jtm20"><h3>JTM20_08_FULL_HT_Breakup</h3><dl><dt>Tone page</dt><dd><a href="https://www.tone3000.com/tones/marshall-studio-jtm-st20c-92047">Marshall Studio JTM ST20C</a></dd><dt>Made by</dt><dd>rxguitar</dd><dt>Choose this model</dt><dd><code>JTM20_08_FULL_HT_Breakup</code>, NAM A2</dd><dt>Used in</dt><dd>WZ BB King</dd><dt>Level change</dt><dd>+3.9 dB</dd><dt>SHA-256 of my download</dt><dd><code>cf23555eadee1312c725b01e3d285c9840b3f263368cadd929b69e6481dda6c9</code></dd></dl></article></div>
+<h3 style="margin-top:28px">Match the levels</h3><p>The captures come at very different volumes. This script takes out the small A2 Lite model the pedal uses and sets both to the same loudness, which is what I did. It needs Python 3 and nothing else. It changes only the volume, not the amp's gain or tone.</p>
+<pre id="script">&quot;&quot;&quot;Usage: python3 level_nam.py &quot;downloaded.nam&quot; &quot;ready.nam&quot;
+Takes the A2 Lite model out of a TONE3000 A2 file and sets its loudness to -20 dB.&quot;&quot;&quot;
+import json, sys
+
+src, dst = sys.argv[1:3]
+data = json.load(open(src))
+model = next(s[&quot;model&quot;] for s in data[&quot;config&quot;][&quot;submodels&quot;]
+             if len(s[&quot;model&quot;][&quot;weights&quot;]) == 1871)
+change = -20.0 - model[&quot;metadata&quot;][&quot;loudness&quot;]
+gain = 10 ** (change / 20)
+model[&quot;config&quot;][&quot;head_scale&quot;] *= gain
+model[&quot;weights&quot;][-1] *= gain
+model[&quot;metadata&quot;][&quot;loudness&quot;] = -20.0
+json.dump(model, open(dst, &quot;w&quot;))
+print(f&quot;{dst}: output changed by {change:+.1f} dB&quot;)
+</pre><p>If you skip it, load the original files and even things out with patch volume. My patch volume numbers will then not match yours.</p></section>
+<section id="build"><h2>Build steps</h2><ol>
+<li>Back up your pedal. Pick three presets and two NAM slots you can overwrite. Mine are 1B, 1C and 1D, but any will do.</li>
+<li>Download the two captures, run the script on each, and load the results into your NAM slots. Slot numbers don't matter.</li>
+<li>In Global, set the input to <b>E.GT</b>, input level <b>0 dB</b>, No CAB <b>off</b> for left and right, and Auto CAB Match <b>off</b>.</li>
+<li>Turn the Global EQ <b>on</b>, with low cut at <b>100 Hz</b>, high cut at <b>8,500 Hz</b> and every band's gain at 0. This affects every preset on the pedal, so note your current values first. I heard these patches through it; without it they will be brighter and have more low end. My Global EQ master volume is 50, but set yours to suit your speaker.</li>
+<li>Set the block order to NR, PRE, WAH, DST, AMP, CAB, EQ, MOD, DLY, RVB, VOL.</li>
+<li>For the AMP block, choose the NAM family and pick the capture for that patch. Use only one NAM block per patch.</li>
+<li>Copy each effect, its settings and whether it is on or off from the tables above. Leave WAH, CAB and VOL off.</li>
+<li>Set the patch volume, assign the footswitches below, and save.</li></ol>
+<h3>Footswitches, the same on all three</h3><div class="scroll"><table><thead><tr><th>Switch</th><th>Pedal calls it</th><th>Block</th><th>Does</th></tr></thead><tbody><tr><th scope="row">A</th><td>CTRL 1</td><td>PRE</td><td>Compressor</td></tr><tr><th scope="row">B</th><td>CTRL 2</td><td>DST</td><td>Drive</td></tr><tr><th scope="row">C</th><td>CTRL 3</td><td>RVB</td><td>Reverb</td></tr><tr><th scope="row">D</th><td>CTRL 4</td><td>DLY</td><td>Delay</td></tr><tr><th scope="row">CTRL (top row)</th><td>CTRL 5</td><td>MOD</td><td>Chorus</td></tr></tbody></table></div>
+<p style="margin-top:12px">Your switches must be set to send these CTRL numbers, in Global, Footswitch. On my pedal A to D are CTRL 1 to 4, and the top-row CTRL switch is CTRL 5.</p>
+<h3 style="margin-top:28px">If it sounds wrong</h3><ul>
+<li><b>Turning the drive on makes it quieter:</b> raise the drive's own Volume. On Blues Best I had to go from 60 to 80.</li>
+<li><b>Too gritty or too clean:</b> your pickups differ from mine. Change the drive's Gain first, then the NAM Input.</li>
+<li><b>Thin or boxy:</b> make sure CAB is off, and that your speaker is a full-range one. Into a normal guitar amp, a capture with a cabinet will sound dull.</li>
+<li><b>Processor overload:</b> the firmware's guide warns that Tube Spring is heavy next to a NAM capture. It loads on my pedal. If yours refuses, use the Plate reverb and set the mix by ear.</li>
+<li><b>Too loud or too quiet:</b> change patch volume, not the NAM Output.</li></ul></section>
+<section id="data"><h2>Settings data for AI agents</h2><p>The same settings as JSON. "On" means on when the patch loads. For on/off settings such as Sync and Trail, 1 is on and 0 is off.</p><p><button type="button" data-for="json">Copy settings</button></p><pre id="json">{
+ &quot;device&quot;: &quot;Valeton GP-200&quot;,
+ &quot;firmware&quot;: &quot;Goaltoday Custom 0.8.2&quot;,
+ &quot;global_settings&quot;: {
+  &quot;input_mode&quot;: &quot;E.GT&quot;,
+  &quot;input_level_dB&quot;: 0,
+  &quot;no_cab_L&quot;: &quot;off&quot;,
+  &quot;no_cab_R&quot;: &quot;off&quot;,
+  &quot;auto_cab_match&quot;: &quot;off&quot;,
+  &quot;global_eq&quot;: {
+   &quot;on&quot;: true,
+   &quot;low_cut_Hz&quot;: 100,
+   &quot;high_cut_Hz&quot;: 8500,
+   &quot;band_gains_dB&quot;: 0,
+   &quot;master_volume&quot;: 50
+  }
+ },
+ &quot;captures&quot;: [
+  {
+   &quot;id&quot;: &quot;bluesbreaker&quot;,
+   &quot;page&quot;: &quot;https://www.tone3000.com/tones/1966-marshall-1962-bluesbreaker-jtm45-with-g12-alnico-crunch-a2-77706&quot;,
+   &quot;model&quot;: &quot;BNO JT45DR I Crunch BAL CAB3&quot;,
+   &quot;creator&quot;: &quot;amalgamaudio&quot;,
+   &quot;level_change&quot;: &quot;-10.7 dB&quot;,
+   &quot;sha256&quot;: &quot;36a7c8fa4a1989977bd733ad45b8224bb2dba5b413778c25f594cfd4d1d931e1&quot;
+  },
+  {
+   &quot;id&quot;: &quot;jtm20&quot;,
+   &quot;page&quot;: &quot;https://www.tone3000.com/tones/marshall-studio-jtm-st20c-92047&quot;,
+   &quot;model&quot;: &quot;JTM20_08_FULL_HT_Breakup&quot;,
+   &quot;creator&quot;: &quot;rxguitar&quot;,
+   &quot;level_change&quot;: &quot;+3.9 dB&quot;,
+   &quot;sha256&quot;: &quot;cf23555eadee1312c725b01e3d285c9840b3f263368cadd929b69e6481dda6c9&quot;
+  }
+ ],
+ &quot;patches&quot;: [
+  {
+   &quot;name&quot;: &quot;WZ Blues Best&quot;,
+   &quot;patch_volume&quot;: 90,
+   &quot;capture&quot;: &quot;bluesbreaker&quot;,
+   &quot;chain&quot;: [
+    &quot;NR&quot;,
+    &quot;PRE&quot;,
+    &quot;WAH&quot;,
+    &quot;DST&quot;,
+    &quot;AMP&quot;,
+    &quot;CAB&quot;,
+    &quot;EQ&quot;,
+    &quot;MOD&quot;,
+    &quot;DLY&quot;,
+    &quot;RVB&quot;,
+    &quot;VOL&quot;
+   ],
+   &quot;blocks&quot;: {
+    &quot;NR&quot;: {
+     &quot;model&quot;: &quot;Gate 1&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;Threshold&quot;: 20.0
+     }
+    },
+    &quot;PRE&quot;: {
+     &quot;model&quot;: &quot;COMP4&quot;,
+     &quot;on&quot;: false,
+     &quot;params&quot;: {
+      &quot;Sustain&quot;: 25.0,
+      &quot;Attack&quot;: 60.0,
+      &quot;Volume&quot;: 50.0,
+      &quot;Clipping&quot;: 0.0
+     }
+    },
+    &quot;WAH&quot;: {
+     &quot;on&quot;: false
+    },
+    &quot;DST&quot;: {
+     &quot;model&quot;: &quot;Penesas&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;Gain&quot;: 15.0,
+      &quot;Tone&quot;: 55.0,
+      &quot;Volume&quot;: 80.0
+     }
+    },
+    &quot;AMP&quot;: {
+     &quot;model&quot;: &quot;BNO JT45 Crunch (NAM)&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;Input&quot;: 50.0,
+      &quot;Output&quot;: 50.0
+     }
+    },
+    &quot;CAB&quot;: {
+     &quot;on&quot;: false
+    },
+    &quot;EQ&quot;: {
+     &quot;model&quot;: &quot;Hyper EQ&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;31Hz&quot;: 0.0,
+      &quot;63Hz&quot;: 1.0,
+      &quot;125Hz&quot;: 3.0,
+      &quot;250Hz&quot;: 1.0,
+      &quot;500Hz&quot;: 0.0,
+      &quot;1kHz&quot;: 0.0,
+      &quot;2kHz&quot;: 0.0,
+      &quot;4kHz&quot;: 0.0,
+      &quot;8kHz&quot;: 0.0,
+      &quot;16kHz&quot;: 0.0,
+      &quot;Volume&quot;: 50.0
+     }
+    },
+    &quot;MOD&quot;: {
+     &quot;model&quot;: &quot;C-Chorus&quot;,
+     &quot;on&quot;: false,
+     &quot;params&quot;: {
+      &quot;Mode&quot;: 0.0
+     }
+    },
+    &quot;DLY&quot;: {
+     &quot;model&quot;: &quot;Analog&quot;,
+     &quot;on&quot;: false,
+     &quot;params&quot;: {
+      &quot;Mix&quot;: 5.0,
+      &quot;Time&quot;: 360.0,
+      &quot;Feedback&quot;: 10.0,
+      &quot;Sync&quot;: 0.0,
+      &quot;Trail&quot;: 1.0
+     }
+    },
+    &quot;RVB&quot;: {
+     &quot;model&quot;: &quot;Tube Spring&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;Mix&quot;: 18.0,
+      &quot;Pre Delay&quot;: 0.0,
+      &quot;Decay&quot;: 28.0,
+      &quot;Low Damp&quot;: 60.0,
+      &quot;Hi Damp&quot;: 48.0,
+      &quot;Mod&quot;: 10.0,
+      &quot;Trail&quot;: 1.0
+     }
+    },
+    &quot;VOL&quot;: {
+     &quot;on&quot;: false
+    }
+   },
+   &quot;footswitches&quot;: {
+    &quot;CTRL 1&quot;: &quot;PRE&quot;,
+    &quot;CTRL 2&quot;: &quot;DST&quot;,
+    &quot;CTRL 3&quot;: &quot;RVB&quot;,
+    &quot;CTRL 4&quot;: &quot;DLY&quot;,
+    &quot;CTRL 5&quot;: &quot;MOD&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;WZ BB King&quot;,
+   &quot;patch_volume&quot;: 80,
+   &quot;capture&quot;: &quot;jtm20&quot;,
+   &quot;chain&quot;: [
+    &quot;NR&quot;,
+    &quot;PRE&quot;,
+    &quot;WAH&quot;,
+    &quot;DST&quot;,
+    &quot;AMP&quot;,
+    &quot;CAB&quot;,
+    &quot;EQ&quot;,
+    &quot;MOD&quot;,
+    &quot;DLY&quot;,
+    &quot;RVB&quot;,
+    &quot;VOL&quot;
+   ],
+   &quot;blocks&quot;: {
+    &quot;NR&quot;: {
+     &quot;model&quot;: &quot;Gate 1&quot;,
+     &quot;on&quot;: false,
+     &quot;params&quot;: {
+      &quot;Threshold&quot;: 13.0
+     }
+    },
+    &quot;PRE&quot;: {
+     &quot;model&quot;: &quot;COMP4&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;Sustain&quot;: 25.0,
+      &quot;Attack&quot;: 60.0,
+      &quot;Volume&quot;: 50.0,
+      &quot;Clipping&quot;: 0.0
+     }
+    },
+    &quot;WAH&quot;: {
+     &quot;on&quot;: false
+    },
+    &quot;DST&quot;: {
+     &quot;model&quot;: &quot;Green OD&quot;,
+     &quot;on&quot;: false,
+     &quot;params&quot;: {
+      &quot;Gain&quot;: 10.0,
+      &quot;Tone&quot;: 50.0,
+      &quot;Volume&quot;: 60.0
+     }
+    },
+    &quot;AMP&quot;: {
+     &quot;model&quot;: &quot;JTM20 Breakup (NAM)&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;Input&quot;: 50.0,
+      &quot;Output&quot;: 50.0
+     }
+    },
+    &quot;CAB&quot;: {
+     &quot;on&quot;: false
+    },
+    &quot;EQ&quot;: {
+     &quot;model&quot;: &quot;Hyper EQ&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;31Hz&quot;: 0.0,
+      &quot;63Hz&quot;: 0.0,
+      &quot;125Hz&quot;: 0.0,
+      &quot;250Hz&quot;: 0.0,
+      &quot;500Hz&quot;: 0.0,
+      &quot;1kHz&quot;: 3.0,
+      &quot;2kHz&quot;: 0.0,
+      &quot;4kHz&quot;: 0.0,
+      &quot;8kHz&quot;: -3.0,
+      &quot;16kHz&quot;: -8.0,
+      &quot;Volume&quot;: 50.0
+     }
+    },
+    &quot;MOD&quot;: {
+     &quot;model&quot;: &quot;C-Chorus&quot;,
+     &quot;on&quot;: false,
+     &quot;params&quot;: {
+      &quot;Mode&quot;: 0.0
+     }
+    },
+    &quot;DLY&quot;: {
+     &quot;model&quot;: &quot;Analog&quot;,
+     &quot;on&quot;: false,
+     &quot;params&quot;: {
+      &quot;Mix&quot;: 5.0,
+      &quot;Time&quot;: 360.0,
+      &quot;Feedback&quot;: 10.0,
+      &quot;Sync&quot;: 0.0,
+      &quot;Trail&quot;: 1.0
+     }
+    },
+    &quot;RVB&quot;: {
+     &quot;model&quot;: &quot;Tube Spring&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;Mix&quot;: 14.0,
+      &quot;Pre Delay&quot;: 0.0,
+      &quot;Decay&quot;: 28.0,
+      &quot;Low Damp&quot;: 60.0,
+      &quot;Hi Damp&quot;: 48.0,
+      &quot;Mod&quot;: 10.0,
+      &quot;Trail&quot;: 1.0
+     }
+    },
+    &quot;VOL&quot;: {
+     &quot;on&quot;: false
+    }
+   },
+   &quot;footswitches&quot;: {
+    &quot;CTRL 1&quot;: &quot;PRE&quot;,
+    &quot;CTRL 2&quot;: &quot;DST&quot;,
+    &quot;CTRL 3&quot;: &quot;RVB&quot;,
+    &quot;CTRL 4&quot;: &quot;DLY&quot;,
+    &quot;CTRL 5&quot;: &quot;MOD&quot;
+   }
+  },
+  {
+   &quot;name&quot;: &quot;WZ PAF Blues&quot;,
+   &quot;patch_volume&quot;: 90,
+   &quot;capture&quot;: &quot;bluesbreaker&quot;,
+   &quot;chain&quot;: [
+    &quot;NR&quot;,
+    &quot;PRE&quot;,
+    &quot;WAH&quot;,
+    &quot;DST&quot;,
+    &quot;AMP&quot;,
+    &quot;CAB&quot;,
+    &quot;EQ&quot;,
+    &quot;MOD&quot;,
+    &quot;DLY&quot;,
+    &quot;RVB&quot;,
+    &quot;VOL&quot;
+   ],
+   &quot;blocks&quot;: {
+    &quot;NR&quot;: {
+     &quot;model&quot;: &quot;Gate 1&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;Threshold&quot;: 18.0
+     }
+    },
+    &quot;PRE&quot;: {
+     &quot;model&quot;: &quot;COMP4&quot;,
+     &quot;on&quot;: false,
+     &quot;params&quot;: {
+      &quot;Sustain&quot;: 25.0,
+      &quot;Attack&quot;: 60.0,
+      &quot;Volume&quot;: 50.0,
+      &quot;Clipping&quot;: 0.0
+     }
+    },
+    &quot;WAH&quot;: {
+     &quot;on&quot;: false
+    },
+    &quot;DST&quot;: {
+     &quot;model&quot;: &quot;Green OD&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;Gain&quot;: 10.0,
+      &quot;Tone&quot;: 50.0,
+      &quot;Volume&quot;: 60.0
+     }
+    },
+    &quot;AMP&quot;: {
+     &quot;model&quot;: &quot;BNO JT45 Crunch (NAM)&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;Input&quot;: 50.0,
+      &quot;Output&quot;: 50.0
+     }
+    },
+    &quot;CAB&quot;: {
+     &quot;on&quot;: false
+    },
+    &quot;EQ&quot;: {
+     &quot;model&quot;: &quot;Hyper EQ&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;31Hz&quot;: -4.0,
+      &quot;63Hz&quot;: 0.0,
+      &quot;125Hz&quot;: 0.0,
+      &quot;250Hz&quot;: -1.0,
+      &quot;500Hz&quot;: -2.0,
+      &quot;1kHz&quot;: 2.0,
+      &quot;2kHz&quot;: 2.0,
+      &quot;4kHz&quot;: 0.0,
+      &quot;8kHz&quot;: -2.0,
+      &quot;16kHz&quot;: -6.0,
+      &quot;Volume&quot;: 50.0
+     }
+    },
+    &quot;MOD&quot;: {
+     &quot;model&quot;: &quot;C-Chorus&quot;,
+     &quot;on&quot;: false,
+     &quot;params&quot;: {
+      &quot;Mode&quot;: 0.0
+     }
+    },
+    &quot;DLY&quot;: {
+     &quot;model&quot;: &quot;Analog&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;Mix&quot;: 5.0,
+      &quot;Time&quot;: 360.0,
+      &quot;Feedback&quot;: 10.0,
+      &quot;Sync&quot;: 0.0,
+      &quot;Trail&quot;: 1.0
+     }
+    },
+    &quot;RVB&quot;: {
+     &quot;model&quot;: &quot;Tube Spring&quot;,
+     &quot;on&quot;: true,
+     &quot;params&quot;: {
+      &quot;Mix&quot;: 12.0,
+      &quot;Pre Delay&quot;: 0.0,
+      &quot;Decay&quot;: 28.0,
+      &quot;Low Damp&quot;: 60.0,
+      &quot;Hi Damp&quot;: 48.0,
+      &quot;Mod&quot;: 10.0,
+      &quot;Trail&quot;: 1.0
+     }
+    },
+    &quot;VOL&quot;: {
+     &quot;on&quot;: false
+    }
+   },
+   &quot;footswitches&quot;: {
+    &quot;CTRL 1&quot;: &quot;PRE&quot;,
+    &quot;CTRL 2&quot;: &quot;DST&quot;,
+    &quot;CTRL 3&quot;: &quot;RVB&quot;,
+    &quot;CTRL 4&quot;: &quot;DLY&quot;,
+    &quot;CTRL 5&quot;: &quot;MOD&quot;
+   }
+  }
+ ]
+}</pre></section>
+</main>
+<script>
+document.querySelectorAll('button[data-for]').forEach(b=>{const t=b.textContent;b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.for).textContent);b.textContent='Copied'}catch{b.textContent='Select the text to copy it'}setTimeout(()=>b.textContent=t,2000)}});
+</script>
+</body></html>
